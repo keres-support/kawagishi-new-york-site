@@ -191,3 +191,5 @@ summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gra
 .about .plain{flex:none}
 .bo path{stroke:var(--fog);stroke-width:3}
 .bo:focus-visible path{stroke:var(--ink);stroke-width:6}
+.side p a{display:inline-flex;align-items:center;min-height:44px}.brand{min-height:44px;align-items:center}
+.ny h2{position:relative;z-index:1}

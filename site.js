@@ -102,6 +102,8 @@ if("IntersectionObserver"in window&&!quiet.matches){
   const seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){pills.classList.remove("wait");seen.disconnect();setTimeout(()=>[...pills.children].forEach(l=>l.style.transitionDelay=""),1700)}},{rootMargin:"0px 0px -18% 0px"});
   seen.observe(pills);
 }
-try{ja=localStorage.getItem("kawa-lang")=="ja"}catch{}
+// Remembered choice first, then the visitor's own browser language
+let saved=null;try{saved=localStorage.getItem("kawa-lang")}catch{}
+ja=saved?saved=="ja":(navigator.language||"").startsWith("ja");
 speak();setInterval(clock,15000);
 }
